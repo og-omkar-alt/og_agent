@@ -1,0 +1,93 @@
+# Local Desktop Automation Agent — Runtime Settings (Phase 5)
+agent:
+  phase: "5"
+  data_dir: "data"
+  audit_db: "data/agent_state.db"
+  file_index_db: "data/file_index.db"
+  ui_state_file: "data/ui_state.json"
+  kill_switch_log: "data/kill_switch.log"
+  tray_error_log: "data/tray_error.log"
+  shadow_mode_default: false
+  confirm_timeout_sec: 45.0
+
+kill_switch:
+  modifiers:
+    - "ctrl"
+    - "alt"
+  key: "k"
+  hard_exit_timeout_sec: 0.15
+
+keep_awake:
+  input_activity_enabled_by_default: false
+  input_activity_interval_sec: 45
+  input_activity_pause_after_physical_sec: 60
+  input_activity_default_duration_min: 60
+  input_activity_max_duration_min: 240
+  use_subprocess_hook: true
+
+local_finder:
+  max_file_size_mb: 15
+  max_depth: 5
+  ocr_enabled: true
+  ocr_pause_on_battery: true
+  ocr_max_cpu_percent: 60.0
+  ocr_sleep_sec: 0.15
+  custom_roots:
+    downloads: []
+    local_files: []
+    whatsapp: []
+
+permission_supervisor:
+  shadow_mode: true
+  poll_interval_sec: 2.0
+  prompt_dedup_ttl_sec: 10.0
+  gemini_home: "~/.gemini"
+  allowed_processes:
+    - "antigravity ide.exe"
+    - "antigravity.exe"
+    - "code.exe"
+    - "cursor.exe"
+    - "windsurf.exe"
+
+workflows:
+  dir: "workflows"
+  max_steps: 20
+  max_file_kb: 64
+  max_wait_sec: 30.0
+
+llm_router:
+  enabled: true
+  endpoint: "http://127.0.0.1:11434"
+  model: "qwen3:4b"
+  keep_alive: "2m"
+  timeout_sec: 25.0
+  min_free_vram_mb: 2000
+  allow_cpu_fallback_if_no_gpu: true
+  max_prompt_chars: 1200
+  max_response_bytes: 32768
+
+connected_skills:
+  youtube_enabled: true
+  youtube_timeout_sec: 10.0
+  youtube_max_bytes: 3145728
+  mail_enabled: true
+  mail_imap_host: "imap.gmail.com"
+  mail_imap_port: 993
+  mail_address: ""
+  mail_password_env: "LOCAL_OS_AGENT_MAIL_APP_PASSWORD"
+  mail_mailbox: "INBOX"
+  mail_timeout_sec: 12.0
+  whatsapp_enabled: true
+  whatsapp_contacts_file: "config/contacts.yaml"
+  whatsapp_draft_only: true
+
+browser_bridge:
+  enabled: true
+  bind_host: "127.0.0.1"
+  port: 47832
+  token_file: "data/bridge_token.json"
+  request_timeout_sec: 35.0
+  max_frame_bytes: 1048576
+  native_host_name: "com.local_os_agent.bridge"
+  allowed_extension_id: ""
+  dom_privacy_blind_enabled: true

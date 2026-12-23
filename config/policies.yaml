@@ -1,0 +1,140 @@
+# Local Desktop Automation Agent — Security & Execution Policies (v1.2)
+version: "1.2"
+
+trusted_workspace_roots: []
+
+command_denylist_patterns:
+  - '(?i)\brm\s+-[a-z]*r[a-z]*f'
+  - '(?i)\bdel\s+/[sqf]'
+  - '(?i)\brmdir\s+/s'
+  - '(?i)\bremove-item\b.*-recurse'
+  - '(?i)\bformat\s+[a-z]:'
+  - '(?i)\bgit\s+push\s+.*(--force|-f)\b'
+  - '(?i)\bunsandboxed\s*\('
+  - '(?i)\breg\s+(delete|add)\b'
+  - '(?i)\bshutdown\b'
+  - '(?i)\bcurl\b.*\|\s*(sh|bash|powershell|iex)'
+  - '(?i)\binvoke-expression\b|\biex\b'
+
+repo_scoped_allowlist_patterns:
+  - '^pytest(\s+(?:-(?:v|q|x|s)|[\w][\w./\\-]*))*$'
+  - '^python\s+-m\s+pytest(\s+(?:-(?:v|q|x|s)|[\w][\w./\\-]*))*$'
+  - '^npm\s+test$'
+  - '^git\s+(?:status|diff|log)(\s+(?:--(?:stat|short|oneline|name-only)|-n\s+\d+))*$'
+
+privacy_blind_spots:
+  process_names:
+    - "bitwarden.exe"
+    - "1password.exe"
+    - "keepass.exe"
+    - "keepassxc.exe"
+    - "consent.exe"
+    - "credentialuibroker.exe"
+    - "logonui.exe"
+  window_title_patterns:
+    - '(?i)inprivate'
+    - '(?i)incognito'
+    - '(?i)private\s+browsing'
+    - '(?i)password\s+manager'
+    - '(?i)netbanking'
+    - '(?i)internet\s+banking'
+    - '(?i)upi\s+pin'
+    - '(?i)user\s+account\s+control'
+    - '(?i)windows\s+security'
+
+skills:
+  keep_awake.stay_awake:
+    risk_tier: "safe"
+    shadow_mode: false
+  keep_awake.stay_awake_off:
+    risk_tier: "safe"
+    shadow_mode: false
+  keep_awake.input_activity:
+    risk_tier: "ask"
+    shadow_mode: false
+  keep_awake.input_activity_off:
+    risk_tier: "safe"
+    shadow_mode: false
+  local_finder.search:
+    risk_tier: "safe"
+    shadow_mode: false
+  local_finder.index:
+    risk_tier: "safe"
+    shadow_mode: false
+  local_finder.reveal:
+    risk_tier: "safe"
+    shadow_mode: false
+  demo.dialog_approve:
+    risk_tier: "ask"
+    shadow_mode: false
+    requires_perception: true
+  demo.destructive:
+    risk_tier: "deny"
+    shadow_mode: false
+  permission_supervisor.approve_cmd:
+    risk_tier: "ask"
+    shadow_mode: false
+    requires_perception: true
+  permission_supervisor.disable_shadow:
+    risk_tier: "ask"
+    shadow_mode: false
+  permission_supervisor.start:
+    risk_tier: "safe"
+    shadow_mode: false
+  permission_supervisor.stop:
+    risk_tier: "safe"
+    shadow_mode: false
+  workflow.run:
+    risk_tier: "safe"
+    shadow_mode: false
+  workflow.wait:
+    risk_tier: "safe"
+    shadow_mode: false
+  llm_router.route:
+    risk_tier: "safe"
+    shadow_mode: false
+  llm_router.summarize:
+    risk_tier: "safe"
+    shadow_mode: false
+  youtube.search:
+    risk_tier: "safe"
+    shadow_mode: false
+  youtube.open:
+    risk_tier: "safe"
+    shadow_mode: false
+  mail.search:
+    risk_tier: "safe"
+    shadow_mode: false
+  mail.summarize:
+    risk_tier: "safe"
+    shadow_mode: false
+  whatsapp.draft:
+    risk_tier: "ask"
+    shadow_mode: false
+  whatsapp.send:
+    risk_tier: "ask"
+    shadow_mode: false
+  web_whatsapp.search_chats:
+    risk_tier: "safe"
+    shadow_mode: false
+  web_whatsapp.fill_draft:
+    risk_tier: "ask"
+    shadow_mode: false
+  web_whatsapp.download_group_media:
+    risk_tier: "safe"
+    shadow_mode: false
+  web_whatsapp.attach_file_draft:
+    risk_tier: "ask"
+    shadow_mode: false
+  web_whatsapp.send:
+    risk_tier: "deny"
+    shadow_mode: false
+  web_gmail.search:
+    risk_tier: "safe"
+    shadow_mode: false
+  web_gmail.open:
+    risk_tier: "safe"
+    shadow_mode: false
+  web_gmail.send:
+    risk_tier: "deny"
+    shadow_mode: false

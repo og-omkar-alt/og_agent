@@ -1,0 +1,9 @@
+# Local OS Agent — Trusted WhatsApp Contacts Example (Phase 4B)
+# Copy to config/contacts.yaml to configure trusted contacts.
+# Never commit real personal numbers to a public repository.
+contacts: {}
+# Example:
+# contacts:
+#   alice:
+#     display_name: "Alice"
+#     phone: "910000000000"
