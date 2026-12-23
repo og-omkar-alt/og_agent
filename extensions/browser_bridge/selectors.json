@@ -1,0 +1,67 @@
+{
+  "whatsapp": {
+    "search_box": [
+      "#side div[contenteditable='true'][data-tab='3']",
+      "#side div[role='textbox'][data-lexical-editor='true']",
+      "#side div[contenteditable='true'][role='textbox']",
+      "#side div[contenteditable='true']",
+      "#side input[type='text']",
+      "div[role='textbox'][aria-label*='Search' i]",
+      "div[role='textbox'][title*='Search' i]"
+    ],
+    "search_button": [
+      "#side button[aria-label*='Search' i]"
+    ],
+    "chat_row": [
+      "#pane-side div[role='listitem']",
+      "#pane-side div[role='row']",
+      "#pane-side [role='gridcell']"
+    ],
+    "chat_title": [
+      "span[dir='auto'][title]",
+      "span[title]",
+      "[data-testid='cell-frame-title'] span",
+      "span[dir='auto']"
+    ],
+    "chat_snippet": [
+      "span[dir='ltr']",
+      "span.matched-text"
+    ],
+    "active_header_title": [
+      "#main header span[dir='auto'][title]",
+      "#main header span[title]",
+      "#main header [data-testid='conversation-info-header-chat-title']",
+      "#main header span[dir='auto']"
+    ],
+    "compose_box": [
+      "#main footer div[contenteditable='true'][data-tab='10']",
+      "#main footer div[role='textbox'][data-lexical-editor='true']",
+      "#main footer div[contenteditable='true'][role='textbox']",
+      "#main footer div[contenteditable='true']"
+    ]
+  },
+  "gmail": {
+    "search_input": [
+      "input[name='q']",
+      "input[aria-label*='Search mail']"
+    ],
+    "thread_row": [
+      "tr.zA"
+    ],
+    "sender": [
+      ".yW span[email]",
+      ".yW span"
+    ],
+    "subject": [
+      ".bog span",
+      ".bog"
+    ],
+    "snippet": [
+      ".y2"
+    ],
+    "date": [
+      ".xW span",
+      ".xW"
+    ]
+  }
+}

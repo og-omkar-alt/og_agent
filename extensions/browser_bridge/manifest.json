@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Local OS Agent \u2014 Browser Bridge (Draft-Only WA & Read-Only Gmail)",
+  "version": "0.7.0",
+  "description": "Zero-setup logged-in bridge for Local OS Agent. Strictly scoped to web.whatsapp.com (draft-only, manual Enter required) and mail.google.com (read-only search).",
+  "permissions": [
+    "nativeMessaging",
+    "tabs",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://mail.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "whatsapp_content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "gmail_content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
