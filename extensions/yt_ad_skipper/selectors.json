@@ -1,0 +1,15 @@
+{
+  "version": "2026-12",
+  "player_root": "#movie_player",
+  "skip_button_selectors": [
+    "button.ytp-skip-ad-button",
+    "button.ytp-ad-skip-button-modern",
+    "button.ytp-ad-skip-button",
+    ".ytp-skip-ad-button"
+  ],
+  "overlay_close_selectors": [
+    "button.ytp-ad-overlay-close-button"
+  ],
+  "click_cooldown_ms": 600,
+  "debounce_ms": 150
+}

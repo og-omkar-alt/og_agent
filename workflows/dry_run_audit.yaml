@@ -1,0 +1,15 @@
+id: dry_run_audit
+name: Dry-Run Shadow Audit
+description: Demonstrates Shadow Mode workflow evaluation with zero side effects.
+enabled: true
+shadow_mode: true
+steps:
+  - action: keep_awake.stay_awake
+    label: Would enable Stay Awake
+    params:
+      enabled: true
+  - action: keep_awake.input_activity
+    label: Would ask before Input-Activity
+    params:
+      enabled: true
+      duration_min: 30

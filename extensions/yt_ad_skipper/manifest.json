@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Local OS Agent \u2014 YouTube Ad Skipper",
+  "version": "1.0.2",
+  "description": "Local-only passive DOM MutationObserver that clicks YouTube skip buttons.",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "selectors.json"
+      ],
+      "matches": [
+        "*://*.youtube.com/*"
+      ]
+    }
+  ]
+}

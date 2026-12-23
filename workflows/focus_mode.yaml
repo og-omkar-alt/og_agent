@@ -1,0 +1,15 @@
+id: focus_mode
+name: Focus Mode + Index Downloads
+description: Keeps display awake via OS API and refreshes the offline Downloads FTS5 index.
+enabled: true
+shadow_mode: false
+steps:
+  - action: keep_awake.stay_awake
+    label: Enable OS Stay Awake
+    params:
+      enabled: true
+  - action: local_finder.index
+    label: Refresh Downloads index
+    params:
+      sources:
+        - downloads
